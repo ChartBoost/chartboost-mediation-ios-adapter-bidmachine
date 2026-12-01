@@ -19,7 +19,7 @@ import Foundation
     /// the last digit is the adapter's build version, and intermediate digits are the partner SDK's version.
     /// Format: `<Chartboost Mediation major version>.<Partner major version>.<Partner minor version>.<Partner patch version>.
     /// <Partner build version>.<Adapter build version>` where `.<Partner build version>` is optional.
-    @objc public static let adapterVersion = "5.4.0.0.0"
+    @objc public static let adapterVersion = "5.4.0.0.1"
 
     /// The partner's unique identifier.
     @objc public static let partnerID = "bidmachine"
@@ -42,4 +42,15 @@ import Foundation
     /// Has no effect. The BidMachine SDK no longer exposes separate event logging.
     @available(*, deprecated, message: "BidMachine SDK 4.0.0 no longer supports separate event logging. Use `logging` instead.")
     @objc public static var eventLogging = false
+
+    /// First-party data for BidMachine: the user profile and the app and publisher facts.
+    /// Applied to the adapter's BidMachine instance at setup and whenever it is set.
+    @objc public static var firstPartyDataProvider: BidMachine.FirstPartyDataProvider? {
+        didSet { instance?.firstPartyDataProvider = firstPartyDataProvider }
+    }
+
+    /// The adapter's BidMachine instance, set at setup.
+    static var instance: BidMachineInstance? {
+        didSet { instance?.firstPartyDataProvider = firstPartyDataProvider }
+    }
 }

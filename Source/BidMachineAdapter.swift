@@ -19,7 +19,7 @@ final class BidMachineAdapter: PartnerAdapter {
     let storage: PartnerAdapterStorage
 
     /// The BidMachine SDK instance created during set up.
-    private(set) var instance: BidMachineInstance?
+    var instance: BidMachineInstance? { BidMachineAdapterConfiguration.instance }
 
     /// Supplies privacy signals to the BidMachine SDK.
     private let consentProvider = BidMachineAdapterConsentProvider()
@@ -61,7 +61,7 @@ final class BidMachineAdapter: PartnerAdapter {
             version: ChartboostMediation.sdkVersion,
             adapterVersion: BidMachineAdapterConfiguration.adapterVersion
         )
-        instance = BidMachineSdk.initialize(sourceId: sourceID, configuration: sdkConfiguration)
+        BidMachineAdapterConfiguration.instance = BidMachineSdk.initialize(sourceId: sourceID, configuration: sdkConfiguration)
         log(.setUpSucceded)
         completion(.success([:]))
     }

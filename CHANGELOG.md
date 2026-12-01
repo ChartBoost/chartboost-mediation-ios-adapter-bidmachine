@@ -11,6 +11,10 @@ All official releases can be found on this repository's [releases page](https://
 
 ## Mediation 5
 
+### 5.4.0.0.1
+- Add `BidMachineAdapterConfiguration.firstPartyDataProvider` to pass BidMachine first-party data (user profile, app and publisher facts), which BidMachine 4.0.0 no longer takes globally.
+- This version of the adapter has been certified with BidMachine 4.0.0.
+
 ### 5.4.0.0.0
 - This version of the adapter has been certified with BidMachine 4.0.0.
 - Migrate to the BidMachine 4.0.0 API.
